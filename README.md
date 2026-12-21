@@ -85,15 +85,15 @@ Applies automatically whenever you write, review, or refactor Go code. You don't
 
 ### pair-review
 
-Walks you through a GitHub PR as a conversation instead of a findings list. Each response covers one small piece of the diff, in the order it is best understood rather than file order: the diff, what changed, what deserves your attention. Then it stops so your questions can come up. Time-boxed to about 15 minutes per 500 changed lines.
+Walks you through a GitHub PR as a conversation instead of a findings list, using the same delivery method as the [tutorial](#tutorial) skill. Each response covers one small piece of the diff, in the order it is best understood rather than file order: what the code did before, the changed lines, why they have that shape and what deserves your attention. Then it stops so your questions can come up. Time-boxed to about 15 minutes per 500 changed lines.
 
 ```
-❯ /pair-review 123
+❯ /pair-review walk me through PR #123
 ```
 
-The skill first asks whether the PR is your code or someone else's, then checks out the PR. If your working tree is dirty, it stops and offers to stash, use a worktree, or commit.
+The skill checks out the PR, assuming it is your code if you are its author. If your working tree is dirty, it stops and offers to stash, use a worktree, or commit.
 
-Nothing changes until you ask. On your own code, the skill edits directly. On someone else's code, it queues review comments and, after you confirm, posts them as one GitHub review. In VS Code, it links every hunk to its lines, and the lines you highlight in the editor tell it what a vague question is about.
+Nothing changes until you ask. On your own code, the skill edits directly. On someone else's code, it queues review comments and, after you confirm, posts them as one GitHub review. The lines you highlight in an IDE tell it what a vague question is about.
 
 For a one-shot list of findings, use `/code-review` instead.
 
